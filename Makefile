@@ -36,6 +36,14 @@ release  : CFLAGS = -O2
 	$(CC) $(PROJ) $(CPPFLAGS) $(CFLAGS) -MMD -c $< -o $@
 
 .PHONY: all release debug pedantic ut ut-asan clean modeclean
+
+# all comes FIRST on purpose: make's default goal is the first non-special
+# target in the file, and .PHONY / .SUFFIXES / pattern rules do not count. With
+# modeclean written above this line, a bare `make` -- the command the README
+# leads with -- quietly ran `rm -f` on the objects and the binary, built
+# nothing, and exited 0. It looked exactly like an up-to-date no-op.
+all: $(BIN)
+
 # A mode target changes CFLAGS, and a target-specific variable does NOT invalidate
 # an existing .o. So `make` then `make debug` reported "Nothing to be done" and
 # left you the -O2 objects while you believed you had a debug build. Each mode
@@ -44,7 +52,6 @@ release  : CFLAGS = -O2
 modeclean:
 	@rm -f $(OBJS) $(OBJS:.o=.d) $(BIN)
 
-all: $(BIN)
 release debug pedantic: modeclean
 	@$(MAKE) --no-print-directory $(BIN) STD='$(STD)' WARN='$(WARN)' CFLAGS='$(CFLAGS)'
 
