@@ -1,5 +1,5 @@
 /* Copyright (C) 2001 Vasili Gavrilov. GNU GPL v2 or later. Hardened 2026. */
-/* hash.c -- see hash.h. Djb/Berkeley string hash (chosen for low collisions on
+/* hash.c -- see hash.h. sdbm string hash (chosen for low collisions on
  * dictionary words), separate chaining. Allocation is checked via xmalloc. */
 #include "hash.h"
 #include "common.h"
